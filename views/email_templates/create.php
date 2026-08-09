@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>New Email Template - DevSpire CRM</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<div class="page page-wide">
+    <header class="page-header">
+        <h1>DevSpire CRM</h1>
+        <p>Create Email Template</p>
+        <?php $activeNav = 'email-templates'; require __DIR__ . '/../partials/nav.php'; ?>
+    </header>
+
+    <main class="card">
+        <div class="card-toolbar">
+            <h2>New Email Template</h2>
+            <a href="index.php?route=email-templates" class="btn-secondary">&larr; Back to Email Templates</a>
+        </div>
+
+        <div id="formAlert" class="alert" style="display:none;"></div>
+
+        <form id="emailTemplateForm" data-mode="create" novalidate>
+            <input type="hidden" id="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
+
+            <div class="form-grid">
+                <div class="form-group full-width">
+                    <label for="template_name">Template Name *</label>
+                    <input type="text" id="template_name" name="template_name" placeholder="e.g. Welcome Follow-up">
+                    <span class="field-error" id="err_template_name"></span>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="email_subject">Subject *</label>
+                    <input type="text" id="email_subject" name="email_subject" maxlength="200" placeholder="e.g. Great connecting, {{contact_name}}!">
+                    <span class="field-error" id="err_email_subject"></span>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="email_body">Body *</label>
+                    <textarea id="email_body" name="email_body" class="form-textarea" rows="8" placeholder="Hi {{contact_name}}, thanks for your interest in {{company_name}}..."></textarea>
+                    <span class="field-error" id="err_email_body"></span>
+                    <small>Available placeholders: <code>{{contact_name}}</code>, <code>{{company_name}}</code>. Left blank when unavailable for a given send.</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="is_active">Status</label>
+                    <select id="is_active" name="is_active">
+                        <option value="1" selected>Active</option>
+                        <option value="0">Inactive</option>
+                    </select>
+                    <span class="field-error" id="err_is_active"></span>
+                </div>
+            </div>
+
+            <div class="card-toolbar">
+                <a href="index.php?route=email-templates" class="btn-secondary">Cancel</a>
+                <button type="submit" class="btn-primary" id="emailTemplateSubmitBtn">Create Template</button>
+            </div>
+        </form>
+    </main>
+</div>
+
+<script src="assets/js/app.js"></script>
+<script src="assets/js/email_templates.js"></script>
+</body>
+</html>
